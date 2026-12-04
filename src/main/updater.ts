@@ -6,11 +6,31 @@ import { app, BrowserWindow, dialog } from 'electron'
 import pkg from 'electron-updater'
 const { autoUpdater } = pkg
 
+// Tweak apply/disable runs in flight. An automatic restart must never land in the middle of one,
+// since a half-applied session is exactly what the restore point exists to clean up after.
+let busyCount = 0
+let installWhenIdle = false
+
+export async function trackBusy<T>(work: () => Promise<T>): Promise<T> {
+  busyCount++
+  try {
+    return await work()
+  } finally {
+    busyCount--
+    if (busyCount === 0 && installWhenIdle) installNow()
+  }
+}
+
+function installNow(): void {
+  installWhenIdle = false
+  autoUpdater.quitAndInstall()
+}
+
 /**
  * Checks GitHub Releases (per package.json's build.publish config) once per launch, downloads
- * silently in the background, then asks before restarting to install — never interrupts a
- * customer mid-session. Matches CLAUDE.md's "resident piece" philosophy: nothing runs unless the
- * app itself is open.
+ * silently in the background, then restarts the app to install it automatically (after a short
+ * notice, and never while tweaks are being applied). Matches CLAUDE.md's "resident piece"
+ * philosophy: nothing runs unless the app itself is open.
  */
 export function initAutoUpdater(): void {
   // Dev/unpacked runs have no app-update.yml (electron-builder only writes it into a packaged
@@ -22,18 +42,20 @@ export function initAutoUpdater(): void {
 
   autoUpdater.on('update-downloaded', (info) => {
     const win = BrowserWindow.getAllWindows()[0]
+    // One button, no "Later": the update installs as soon as this is acknowledged. If a tweak
+    // session is running, the restart waits until it finishes.
     dialog
       .showMessageBox(win, {
         type: 'info',
-        buttons: ['Restart Now', 'Later'],
+        buttons: ['Restart and Update'],
         defaultId: 0,
-        cancelId: 1,
-        title: 'Update Ready',
-        message: `Flow Tweaks ${info.version} is ready to install`,
-        detail: 'Restart now to finish updating, or keep working — it installs automatically next time you quit.'
+        title: 'Updating Flow Tweaks',
+        message: `Flow Tweaks ${info.version} is ready`,
+        detail: 'The app will restart now to finish updating.'
       })
-      .then(({ response }) => {
-        if (response === 0) autoUpdater.quitAndInstall()
+      .then(() => {
+        if (busyCount === 0) installNow()
+        else installWhenIdle = true
       })
   })
 

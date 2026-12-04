@@ -2,6 +2,7 @@ import { ipcMain } from 'electron'
 import { getSystemSpecs } from '../system/systemInfo'
 import { runScan } from '../tweaks/scan'
 import { runApplySession } from '../tweaks/applySession'
+import { trackBusy } from '../updater'
 import { runDisableSession } from '../tweaks/disableSession'
 import { getDnsOverrideInfoForTweak } from '../tweaks/dns/applyDnsTweak'
 import { getTweakById } from '../../../data/tweaks'
@@ -22,12 +23,12 @@ export function registerTweaksIpcHandlers(): void {
   // the real gate, since nothing stops a patched renderer or a direct IPC call from skipping it.
   ipcMain.handle('tweaks:apply', async (_event, tweakIds: string[], options?: ApplyOptions) => {
     if (!(await hasValidLicense())) throw new Error(NOT_LICENSED_ERROR)
-    return runApplySession(tweakIds, options)
+    return trackBusy(() => runApplySession(tweakIds, options))
   })
 
   ipcMain.handle('tweaks:disable', async (_event, tweakIds: string[]) => {
     if (!(await hasValidLicense())) throw new Error(NOT_LICENSED_ERROR)
-    return runDisableSession(tweakIds)
+    return trackBusy(() => runDisableSession(tweakIds))
   })
 
   ipcMain.handle('tweaks:getDnsOverrideInfo', (_event, tweakId: string) => {
