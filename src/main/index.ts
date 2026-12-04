@@ -23,13 +23,13 @@ function createWindow(): void {
     minHeight: 640,
     show: false,
     autoHideMenuBar: true,
-    backgroundColor: '#0d0d0d',
+    backgroundColor: '#0f0d0c',
     // Windows' default title bar is light/system-themed and clashes with the app's black brand —
     // titleBarOverlay keeps the native minimize/maximize/close buttons (unlike frame: false, which
     // would mean building and maintaining custom window controls) but recolors the bar itself.
     titleBarStyle: 'hidden',
     titleBarOverlay: {
-      color: '#0d0d0d',
+      color: '#0f0d0c',
       symbolColor: '#ffffff',
       height: 32
     },

@@ -66,8 +66,10 @@ works and ships independently.
 Any customer can request a referral code. When someone else buys using that
 code, the referrer earns a reward. The referrer chooses how they're paid.
 
-**Reward type: TWEAKS** — free services. Every qualified referral is worth
-**1 point**, regardless of which plan the referred person bought.
+**Reward type: TWEAKS** — free services. A qualified referral earns the points
+that the matching free tweak costs: a friend who buys **PC** earns **3 points**
+(a free PC tweak), a friend who buys **Console** earns **1 point** (a free
+Console tweak).
 
 | Redemption           | Points |
 |----------------------|--------|
@@ -211,8 +213,8 @@ post is what tells me. Do not build an automated fallback.
 
 ## 5. ECONOMICS — do not change these numbers without recalculating
 
-The tweaks path is deliberately generous. One referral of any kind earns a
-free console tweak. Since the app delivers it, the marginal cost to me is
+The tweaks path is deliberately generous. One friend buying a plan earns the
+same plan free. Since the app delivers it, the marginal cost to me is
 close to zero — which is exactly why this rate is affordable now and would
 not have been when every tweak cost me an hour.
 

@@ -1,9 +1,12 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ft-black: #0d0d0d;
+  /* "Orange Refresh" palette: the brand orange on a warm near-black base, with teal as a second
+     color for live status. See docs/design-language.md. */
+  --color-ft-black: #0f0d0c;
   --color-ft-orange: #ff5500;
-  --color-ft-white: #ffffff;
+  --color-ft-white: #f7f3ef;
+  --color-ft-accent: #2dd4bf;
 
   /* Status palette — validated (dataviz skill, CVD + contrast) against this app's real #0d0d0d
      surface. Carries meaning (risk level, applied/failed/etc.) everywhere in the app instead of
@@ -25,21 +28,29 @@
   --color-cat-violet: #9085e9;
   --color-cat-red: #e66767;
 
+  /* Surfaces and text, see docs/design-language.md. Panels are flat: a barely-lighter fill and a
+     1px border instead of blur and glow. */
+  --color-ft-sidebar: #0b0908;
+  --color-ft-surface: #181513;
+  --color-ft-raised: #201c19;
+  --color-ft-line: #2c2622;
+  /* Brand orange is #ff5500. This lighter step is for orange TEXT on dark surfaces, where it
+     reads better than the fill color does. */
+  --color-ft-orange-text: #ff7a33;
+
   --font-display: 'Orbitron', sans-serif;
   --font-heading: 'Bebas Neue', sans-serif;
+  /* Body copy. Tailwind's own font-sans now resolves to this too. */
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
 body {
   background-color: var(--color-ft-black);
   color: var(--color-ft-white);
-  font-family: 'Orbitron', sans-serif;
-  /* Soft, fixed ambient color blobs — without something behind them, the glass panels'
-     backdrop-blur would have nothing to blur and the "liquid glass" effect would be invisible
-     on a flat black page. */
-  background-image:
-    radial-gradient(ellipse 900px 650px at 10% -15%, rgba(255, 85, 0, 0.13), transparent 60%),
-    radial-gradient(ellipse 750px 550px at 105% 15%, rgba(57, 135, 229, 0.09), transparent 60%),
-    radial-gradient(ellipse 650px 650px at 40% 110%, rgba(144, 133, 233, 0.07), transparent 60%);
+  font-family: 'Inter', system-ui, sans-serif;
+  /* One quiet orange wash at the top-left. The old three-color blobs only existed to give the
+     frosted-glass panels something to blur; the panels are flat now, so they are gone. */
+  background-image: radial-gradient(ellipse 800px 500px at 15% -10%, rgba(255, 85, 0, 0.1), transparent 60%);
   background-attachment: fixed;
 }
 
@@ -74,124 +85,94 @@ h3,
   text-transform: uppercase;
 }
 
+/* Orbitron is kept for numbers and tiny labels (scores, timers, section captions), not paragraphs.
+   Use this class on those; everything you read is Inter. */
+.ft-num {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Shared hover language for anything genuinely clickable — cards, nav items, profile tiles.
    Only ever applied to elements that actually respond to a click; a hover cue on something
-   inert misleads the user about what's interactive. */
+   inert misleads the user about what's interactive. Border and tint only: no lift, no glow. */
 .ft-hoverable {
   transition:
-    transform 150ms ease,
     border-color 150ms ease,
-    background-color 150ms ease,
-    box-shadow 150ms ease;
+    background-color 150ms ease;
 }
 .ft-hoverable:hover {
-  transform: translateY(-2px);
   border-color: rgba(255, 85, 0, 0.5);
-  background-color: rgba(255, 255, 255, 0.07);
-  box-shadow: 0 0 24px -8px rgba(255, 85, 0, 0.55);
-}
-.ft-hoverable:active {
-  transform: translateY(0);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 /* Every tweak card gets this, even ones that can't currently be selected (already enabled, needs
    admin) — a card that never responds to the mouse reads as broken, not as "correctly disabled."
-   Deliberately weaker than .ft-hoverable (no lift, no pointer cursor, no click affordance) so it
-   still doesn't claim to be clickable when it isn't. */
+   Deliberately weaker than .ft-hoverable (neutral border, no orange) so it still doesn't claim to
+   be clickable when it isn't. */
 .ft-hoverable-subtle {
   transition:
     border-color 150ms ease,
     background-color 150ms ease;
 }
 .ft-hoverable-subtle:hover {
-  border-color: rgba(255, 255, 255, 0.25);
-  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
+/* Primary buttons brighten on hover instead of glowing. */
 .ft-btn-glow {
   transition:
-    opacity 150ms ease,
-    box-shadow 150ms ease,
-    transform 150ms ease;
+    filter 150ms ease,
+    opacity 150ms ease;
 }
 .ft-btn-glow:hover:not(:disabled) {
-  box-shadow: 0 0 18px -4px rgba(255, 85, 0, 0.7);
-  transform: translateY(-1px);
-}
-.ft-btn-glow:active:not(:disabled) {
-  transform: translateY(0);
+  filter: brightness(1.12);
 }
 
-/* --- Liquid glass panel system, used on every page including Optimizations. Frosted
-   translucency + rounded edges + layered shadow + a light rim on the top edge, matching Apple's
-   Liquid Glass material language (translucency, refraction/depth, content stays on a readable
-   layer — text never sits directly on raw glass with no backing). */
+/* --- Panels. The class names (.ft-glass etc.) are kept so every page picks up the new look
+   without being edited, but the material is flat now: a faint white lift over the page, a 1px
+   border and a 16px radius. No backdrop blur, no inset highlights, no drop shadow.
+   background-image, not the `background` shorthand: the shorthand would also reset
+   background-color and silently override any bg-* utility applied alongside it (like the
+   selected-state orange tint on a tweak card). A translucent layer lets those tints show. */
 .ft-glass {
   position: relative;
-  /* background-image, not the `background` shorthand — the shorthand resets background-color too,
-     which (since this rule is compiled after Tailwind's utilities) would silently override any
-     bg-* utility applied alongside it, like the selected-state orange tint on a tweak card. */
-  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 65%);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  /* Longhand, same reason as background-image above — lets a Tailwind border-* color utility
-     override just the color without needing !important. */
+  background-image: linear-gradient(rgba(255, 240, 228, 0.04), rgba(255, 240, 228, 0.04));
   border-width: 1px;
   border-style: solid;
-  border-color: rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  box-shadow:
-    0 20px 50px -24px rgba(0, 0, 0, 0.65),
-    0 2px 10px -4px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 238, 225, 0.09);
+  border-radius: 16px;
 }
 
-/* A stronger backing for panels with dense body text — same material, less see-through, so
-   small text stays comfortably readable over the ambient background blobs. */
+/* A stronger backing for panels with dense body text. */
 .ft-glass-solid {
   position: relative;
-  background-image: linear-gradient(155deg, rgba(20, 20, 20, 0.92), rgba(13, 13, 13, 0.88) 65%);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  background-image: linear-gradient(rgba(255, 240, 228, 0.055), rgba(255, 240, 228, 0.055));
   border-width: 1px;
   border-style: solid;
-  border-color: rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  box-shadow:
-    0 20px 50px -24px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 238, 225, 0.11);
+  border-radius: 16px;
 }
 
 .ft-glass-hover {
   transition:
-    transform 150ms ease,
     border-color 150ms ease,
-    box-shadow 150ms ease;
+    background-color 150ms ease;
 }
 .ft-glass-hover:hover {
-  transform: translateY(-3px);
   border-color: rgba(255, 85, 0, 0.45);
-  box-shadow:
-    0 24px 60px -20px rgba(0, 0, 0, 0.7),
-    0 0 32px -10px rgba(255, 85, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* Tweak cards specifically: dozens of these render at once on Optimizations, and every one
-   glowing orange on hover reads as "the whole page is orange." Orange is reserved for the one
-   state that's actually special — selected — so hover here lifts and brightens without any
-   brand color; each card's constant identity comes from its category-color accent bar instead. */
+   turning orange on hover reads as "the whole page is orange." Orange is reserved for the one
+   state that's actually special — selected — so hover here only brightens the border; each
+   card's constant identity comes from its category-color accent bar instead. */
 .ft-glass-hover-neutral {
   transition:
-    transform 150ms ease,
     border-color 150ms ease,
-    box-shadow 150ms ease;
+    background-color 150ms ease;
 }
 .ft-glass-hover-neutral:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.28);
-  box-shadow:
-    0 24px 60px -20px rgba(0, 0, 0, 0.7),
-    0 0 28px -12px rgba(255, 255, 255, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
 }

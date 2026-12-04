@@ -26,7 +26,7 @@ const LABEL_TEXT: Record<ToggleVisualState, string> = {
   on: 'ON',
   partial: 'PARTIAL',
   off: 'OFF',
-  unknown: 'UNKNOWN'
+  unknown: 'NOT CHECKED'
 }
 
 const LABEL_CLASSES: Record<ToggleVisualState, string> = {

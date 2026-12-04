@@ -1,7 +1,15 @@
 import { CATEGORY_COLORS, type TweakDefinition } from '@data/schema'
 import type { TweakScanResult } from '@shared/ipc-types'
 import Pill from './Pill'
-import { RISK_CLASSES, RISK_LABELS, STATE_CLASSES, STATE_LABELS } from '@renderer/lib/tweakDisplay'
+import {
+  IRREVERSIBLE_CLASSES,
+  IRREVERSIBLE_LABEL,
+  IRREVERSIBLE_NOTE,
+  RISK_CLASSES,
+  RISK_LABELS,
+  STATE_CLASSES,
+  STATE_LABELS
+} from '@renderer/lib/tweakDisplay'
 
 interface TweakScanCardProps {
   tweak: TweakDefinition
@@ -126,6 +134,9 @@ export default function TweakScanCard({
         )}
         {override?.confirmed && <Pill label="Override confirmed" className="bg-status-warning/15 text-status-warning" />}
         {locked && <Pill label="Locked" className="bg-white/10 text-white/50" />}
+        {!tweak.reversible && (
+          <Pill label={IRREVERSIBLE_LABEL} className={IRREVERSIBLE_CLASSES} />
+        )}
         {freeUnlock && <Pill label="Free Unlock" className="bg-ft-orange/15 text-ft-orange" />}
         {alreadyEnabled && !disableAction && (
           <Pill label="Can't disable yet" className="bg-white/10 text-white/40" />
@@ -193,7 +204,7 @@ export default function TweakScanCard({
 
       <div className="mt-3 flex gap-4 text-xs text-white/30">
         {tweak.requiresRestart && <span>Requires restart</span>}
-        {!tweak.reversible && <span>Not individually reversible</span>}
+        {!tweak.reversible && <span className="text-status-warning/80">{IRREVERSIBLE_NOTE}</span>}
       </div>
     </div>
   )
