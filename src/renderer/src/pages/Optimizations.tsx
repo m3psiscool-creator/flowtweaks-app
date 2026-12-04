@@ -11,6 +11,7 @@ import { useAppNavigation } from '@renderer/context/AppNavigation'
 import TweakScanCard from '@renderer/components/TweakScanCard'
 import ResultsReport from '@renderer/components/ResultsReport'
 import DnsOverrideModal from '@renderer/components/DnsOverrideModal'
+import IrreversibleConfirmModal from '@renderer/components/IrreversibleConfirmModal'
 import { IconShield } from '@renderer/components/icons'
 import { REFERRAL_URL } from '@renderer/lib/links'
 import { RISK_LABELS } from '@renderer/lib/tweakDisplay'
@@ -29,6 +30,7 @@ export default function Optimizations(): React.JSX.Element {
   const [activeTweakId, setActiveTweakId] = useState<string | null>(null)
   const [dnsOverrideConfirmed, setDnsOverrideConfirmed] = useState(false)
   const [dnsOverrideModalOpen, setDnsOverrideModalOpen] = useState(false)
+  const [pendingIrreversible, setPendingIrreversible] = useState<{ ids: string[]; names: string[] } | null>(null)
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [riskFilter, setRiskFilter] = useState<'all' | RiskLevel>('all')
   const { specs } = useSystemInfo()
@@ -144,10 +146,7 @@ export default function Optimizations(): React.JSX.Element {
     runScan()
   }
 
-  async function handleApplySelected(): Promise<void> {
-    if (!canApply) return
-    const ids = [...selectedIds].filter((id) => selectableTweakIds.has(id))
-    if (ids.length === 0) return
+  async function runApply(ids: string[]): Promise<void> {
     setActiveTweakId(null)
     resetApply()
     resetDisable()
@@ -156,14 +155,36 @@ export default function Optimizations(): React.JSX.Element {
     runScan()
   }
 
+  // Irreversible tweaks (file cleanups, external tools: `reversible: false`) still apply, but only
+  // after the person has been told the Windows restore point is the only way back.
+  function requestApply(ids: string[]): void {
+    const names = ids.flatMap((id) => {
+      const tweak = ALL_TWEAKS.find((t) => t.id === id)
+      return tweak && !tweak.reversible ? [tweak.name] : []
+    })
+    if (names.length > 0) {
+      setPendingIrreversible({ ids, names })
+      return
+    }
+    void runApply(ids)
+  }
+
+  function confirmIrreversible(): void {
+    const pending = pendingIrreversible
+    setPendingIrreversible(null)
+    if (pending && canApply) void runApply(pending.ids)
+  }
+
+  async function handleApplySelected(): Promise<void> {
+    if (!canApply) return
+    const ids = [...selectedIds].filter((id) => selectableTweakIds.has(id))
+    if (ids.length === 0) return
+    requestApply(ids)
+  }
+
   async function handleApplyAll(): Promise<void> {
     if (!canApply) return
-    setActiveTweakId(null)
-    resetApply()
-    resetDisable()
-    await apply([...selectableTweakIds])
-    setSelectedIds(new Set())
-    runScan()
+    requestApply([...selectableTweakIds])
   }
 
   return (
@@ -376,6 +397,14 @@ export default function Optimizations(): React.JSX.Element {
             </section>
           ))}
       </div>
+
+      {pendingIrreversible && (
+        <IrreversibleConfirmModal
+          tweakNames={pendingIrreversible.names}
+          onConfirm={confirmIrreversible}
+          onCancel={() => setPendingIrreversible(null)}
+        />
+      )}
 
       {dnsOverrideModalOpen && (
         <DnsOverrideModal
