@@ -2,7 +2,7 @@ import { ipcMain } from 'electron'
 import { getSystemSpecs } from '../system/systemInfo'
 import { runScan } from '../tweaks/scan'
 import { runApplySession } from '../tweaks/applySession'
-import { trackBusy } from '../updater'
+import { isUpdateRequired, trackBusy } from '../updater'
 import { runDisableSession } from '../tweaks/disableSession'
 import { getDnsOverrideInfoForTweak } from '../tweaks/dns/applyDnsTweak'
 import { getTweakById } from '../../../data/tweaks'
@@ -22,11 +22,13 @@ export function registerTweaksIpcHandlers(): void {
   // renderer already disables these buttons for unlicensed accounts, but that's just UX; this is
   // the real gate, since nothing stops a patched renderer or a direct IPC call from skipping it.
   ipcMain.handle('tweaks:apply', async (_event, tweakIds: string[], options?: ApplyOptions) => {
+    if (isUpdateRequired()) throw new Error('This version of Flow Tweaks is out of date. It is updating now.')
     if (!(await hasValidLicense())) throw new Error(NOT_LICENSED_ERROR)
     return trackBusy(() => runApplySession(tweakIds, options))
   })
 
   ipcMain.handle('tweaks:disable', async (_event, tweakIds: string[]) => {
+    if (isUpdateRequired()) throw new Error('This version of Flow Tweaks is out of date. It is updating now.')
     if (!(await hasValidLicense())) throw new Error(NOT_LICENSED_ERROR)
     return trackBusy(() => runDisableSession(tweakIds))
   })
