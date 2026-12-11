@@ -73,7 +73,7 @@ export default function Gauge({ label, value, detail, size = 168 }: GaugeProps):
           strokeDashoffset={arcLength * (1 - clamped / 100)}
           style={{ transition: 'stroke-dashoffset 500ms ease, stroke 400ms ease' }}
         />
-        <text x={cx} y={cy - 2} textAnchor="middle" fontFamily="Bebas Neue, sans-serif" fontSize={size * 0.24} fill="white">
+        <text x={cx} y={cy - 2} textAnchor="middle" fontFamily="Bebas Neue, sans-serif" fontSize={size * 0.24} fill="#1a3bc4">
           {Math.round(clamped)}
         </text>
         <text x={cx} y={cy + size * 0.13} textAnchor="middle" fontSize={size * 0.08} fill="rgba(15,27,92,0.4)">
