@@ -19,13 +19,13 @@ const STATUS_CLASSES: Record<AccountTicket['status'], string> = {
 
 function TicketRow({ ticket }: { ticket: AccountTicket }): React.JSX.Element {
   return (
-    <div className="flex items-center justify-between border-b border-white/5 py-2.5 text-sm last:border-0">
+    <div className="flex items-center justify-between border-b border-ft-white/5 py-2.5 text-sm last:border-0">
       <div>
-        <span className="text-white/80">{ticket.planLabel}</span>{' '}
-        <span className="text-white/40">(${ticket.price.toFixed(2)})</span>
+        <span className="text-ft-white/80">{ticket.planLabel}</span>{' '}
+        <span className="text-ft-white/40">(${ticket.price.toFixed(2)})</span>
       </div>
       <div className="flex items-center gap-3">
-        <span className="text-white/40">{new Date(ticket.createdAt).toLocaleDateString()}</span>
+        <span className="text-ft-white/40">{new Date(ticket.createdAt).toLocaleDateString()}</span>
         <span className={`rounded-full px-2.5 py-0.5 text-xs ${STATUS_CLASSES[ticket.status]}`}>
           {STATUS_LABELS[ticket.status]}
         </span>
@@ -61,7 +61,7 @@ export default function Account(): React.JSX.Element {
     return (
       <div>
         <h1 className="text-4xl text-ft-orange">Account</h1>
-        <p className="mt-4 text-sm text-white/40">Loading…</p>
+        <p className="mt-4 text-sm text-ft-white/40">Loading…</p>
       </div>
     )
   }
@@ -73,12 +73,12 @@ export default function Account(): React.JSX.Element {
           <IconUser className="h-8 w-8" /> Account
         </h1>
         {startRequested && (
-          <div className="mt-4 rounded border border-ft-orange/40 bg-ft-orange/10 p-3 text-sm text-white/80">
+          <div className="mt-4 rounded border border-ft-orange/40 bg-ft-orange/10 p-3 text-sm text-ft-white/80">
             <strong className="text-ft-orange">Almost there.</strong> Create your free account below
             — your 3-day free trial starts as soon as you&apos;re in, and your tweaks unlock.
           </div>
         )}
-        <p className="mt-2 text-white/60">
+        <p className="mt-2 text-ft-white/60">
           Enter your email and we&apos;ll send a 6-digit code — no password needed. New here? That
           creates your account. Already bought? Use the email from checkout.
         </p>
@@ -92,7 +92,7 @@ export default function Account(): React.JSX.Element {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={codeSent}
-                className="rounded border border-white/15 bg-black/40 px-3 py-2 text-sm text-white disabled:opacity-50"
+                className="rounded border border-ft-white/15 bg-ft-white/40 px-3 py-2 text-sm text-ft-white disabled:opacity-50"
               />
               {!codeSent ? (
                 <button
@@ -112,7 +112,7 @@ export default function Account(): React.JSX.Element {
                     placeholder="6-digit code"
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
-                    className="rounded border border-white/15 bg-black/40 px-3 py-2 text-sm text-white"
+                    className="rounded border border-ft-white/15 bg-ft-white/40 px-3 py-2 text-sm text-ft-white"
                   />
                   <button
                     type="button"
@@ -125,22 +125,22 @@ export default function Account(): React.JSX.Element {
                   <button
                     type="button"
                     onClick={() => setCodeSent(false)}
-                    className="text-xs text-white/40 underline hover:text-white/70"
+                    className="text-xs text-ft-white/40 underline hover:text-ft-white/70"
                   >
                     Use a different email
                   </button>
                 </>
               )}
-              <div className="flex items-center gap-3 text-xs text-white/30">
-                <span className="h-px flex-1 bg-white/10" />
+              <div className="flex items-center gap-3 text-xs text-ft-white/30">
+                <span className="h-px flex-1 bg-ft-white/10" />
                 or
-                <span className="h-px flex-1 bg-white/10" />
+                <span className="h-px flex-1 bg-ft-white/10" />
               </div>
               <button
                 type="button"
                 onClick={() => googleLogin()}
                 disabled={busy}
-                className="rounded border border-white/20 bg-black/40 px-4 py-2 text-sm text-white transition-colors hover:border-ft-orange disabled:opacity-40"
+                className="rounded border border-ft-white/20 bg-ft-white/40 px-4 py-2 text-sm text-ft-white transition-colors hover:border-ft-orange disabled:opacity-40"
               >
                 {busy ? 'Waiting for Google…' : 'Continue with Google'}
               </button>
@@ -152,14 +152,14 @@ export default function Account(): React.JSX.Element {
                 placeholder="Staff username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="rounded border border-white/15 bg-black/40 px-3 py-2 text-sm text-white"
+                className="rounded border border-ft-white/15 bg-ft-white/40 px-3 py-2 text-sm text-ft-white"
               />
               <input
                 type="password"
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="rounded border border-white/15 bg-black/40 px-3 py-2 text-sm text-white"
+                className="rounded border border-ft-white/15 bg-ft-white/40 px-3 py-2 text-sm text-ft-white"
               />
               <button
                 type="button"
@@ -180,7 +180,7 @@ export default function Account(): React.JSX.Element {
               setMode(mode === 'customer' ? 'staff' : 'customer')
               setCodeSent(false)
             }}
-            className="mt-6 text-xs text-white/30 underline hover:text-white/60"
+            className="mt-6 text-xs text-ft-white/30 underline hover:text-ft-white/60"
           >
             {mode === 'customer' ? 'Staff login' : 'Back to customer login'}
           </button>
@@ -200,28 +200,28 @@ export default function Account(): React.JSX.Element {
         <button
           type="button"
           onClick={logout}
-          className="rounded border border-white/20 px-4 py-1.5 text-sm text-white/60 hover:text-white"
+          className="rounded border border-ft-white/20 px-4 py-1.5 text-sm text-ft-white/60 hover:text-ft-white"
         >
           Sign Out
         </button>
       </div>
 
       <section className="ft-glass mt-6 p-5">
-        <h2 className="ft-heading flex items-center gap-2 text-xl text-white/80">
+        <h2 className="ft-heading flex items-center gap-2 text-xl text-ft-white/80">
           {isStaff ? <IconShield className="h-5 w-5" /> : <IconUser className="h-5 w-5" />}
           {isStaff ? 'Staff' : 'Profile'}
         </h2>
-        <p className="mt-2 text-sm text-white/70">
+        <p className="mt-2 text-sm text-ft-white/70">
           {isStaff ? session.user.username : session.user.name || session.user.email}
         </p>
-        {!isStaff && <p className="text-sm text-white/40">{session.user.email}</p>}
+        {!isStaff && <p className="text-sm text-ft-white/40">{session.user.email}</p>}
         {isStaff && (
           <p className="mt-1 text-xs text-ft-orange">
             Staff view — showing all open and assigned customer tickets.
           </p>
         )}
         {!isStaff && (
-          <p className="mt-3 text-xs text-white/40">
+          <p className="mt-3 text-xs text-ft-white/40">
             Want the free 3-day trial, to buy a plan, redeem a code, or check payment history? Head to the Billing tab.
           </p>
         )}
@@ -229,13 +229,13 @@ export default function Account(): React.JSX.Element {
 
       {isStaff && (
         <section className="ft-glass mt-6 p-5">
-          <h2 className="ft-heading flex items-center gap-2 text-xl text-white/80">
+          <h2 className="ft-heading flex items-center gap-2 text-xl text-ft-white/80">
             <IconClock className="h-5 w-5" /> Customer Tickets
           </h2>
           {loadingTickets ? (
-            <p className="mt-3 text-sm text-white/40">Loading…</p>
+            <p className="mt-3 text-sm text-ft-white/40">Loading…</p>
           ) : tickets.length === 0 ? (
-            <p className="mt-3 text-sm text-white/40">No open or assigned tickets.</p>
+            <p className="mt-3 text-sm text-ft-white/40">No open or assigned tickets.</p>
           ) : (
             <div className="mt-3 flex flex-col">
               {tickets.map((t) => (

@@ -54,17 +54,17 @@ export default function Restore(): React.JSX.Element {
       )}
 
       <section className="ft-glass mt-6 p-5">
-        <h2 className="ft-heading flex items-center gap-2 text-xl text-white/80">
+        <h2 className="ft-heading flex items-center gap-2 text-xl text-ft-white/80">
           <IconClock className="h-5 w-5" /> Windows Restore Points
         </h2>
-        <p className="mt-1 text-sm text-white/40">
+        <p className="mt-1 text-sm text-ft-white/40">
           The system-level safety net. Flow Tweaks creates one of these before every optimization
           run, in addition to its own change log below.
         </p>
         {loading ? (
-          <p className="mt-3 text-sm text-white/40">Loading…</p>
+          <p className="mt-3 text-sm text-ft-white/40">Loading…</p>
         ) : restorePoints.length === 0 ? (
-          <p className="mt-3 text-sm text-white/40">
+          <p className="mt-3 text-sm text-ft-white/40">
             No restore points found, or System Restore is turned off for this drive.
           </p>
         ) : (
@@ -72,10 +72,10 @@ export default function Restore(): React.JSX.Element {
             {restorePoints.slice(0, 8).map((point) => (
               <div
                 key={point.sequenceNumber}
-                className="flex justify-between border-b border-white/5 py-1.5 text-sm"
+                className="flex justify-between border-b border-ft-white/5 py-1.5 text-sm"
               >
-                <span className="text-white/70">{point.description}</span>
-                <span className="text-white/40">{new Date(point.creationTime).toLocaleString()}</span>
+                <span className="text-ft-white/70">{point.description}</span>
+                <span className="text-ft-white/40">{new Date(point.creationTime).toLocaleString()}</span>
               </div>
             ))}
           </div>
@@ -83,13 +83,13 @@ export default function Restore(): React.JSX.Element {
       </section>
 
       <section className="ft-glass mt-6 p-5">
-        <h2 className="ft-heading text-xl text-white/80">Change Log</h2>
-        <p className="mt-1 text-sm text-white/40">
+        <h2 className="ft-heading text-xl text-ft-white/80">Change Log</h2>
+        <p className="mt-1 text-sm text-ft-white/40">
           Every tweak Flow Tweaks applies is recorded here with its previous value, so it can be
           reverted individually or all at once.
         </p>
         {sessions.length === 0 ? (
-          <p className="mt-3 text-sm text-white/40">No changes applied yet.</p>
+          <p className="mt-3 text-sm text-ft-white/40">No changes applied yet.</p>
         ) : (
           <div className="mt-3 flex flex-col gap-3">
             {sessions.map((session) => (
@@ -128,10 +128,10 @@ function SessionCard({
 
   return (
     <div className="ft-glass-solid p-3 text-sm">
-      <div className="flex items-center justify-between text-white/70">
+      <div className="flex items-center justify-between text-ft-white/70">
         <span>{session.description}</span>
         <div className="flex items-center gap-3">
-          <span className="text-white/40">{new Date(session.createdAt).toLocaleString()}</span>
+          <span className="text-ft-white/40">{new Date(session.createdAt).toLocaleString()}</span>
           {hasRevertable && (
             <button
               type="button"
@@ -147,7 +147,7 @@ function SessionCard({
       {revertErrors[session.id] && <p className="mt-1 text-xs text-status-critical">{revertErrors[session.id]}</p>}
 
       {groups.length === 0 ? (
-        <p className="mt-1 text-white/40">No changes in this session.</p>
+        <p className="mt-1 text-ft-white/40">No changes in this session.</p>
       ) : (
         <div className="mt-2 flex flex-col gap-1.5">
           {groups.map(({ tweakId, entries }) => {
@@ -164,7 +164,7 @@ function SessionCard({
 
             return (
               <div key={tweakId} className="flex items-center justify-between text-xs">
-                <span className="text-white/60">
+                <span className="text-ft-white/60">
                   {getTweakById(tweakId)?.name ?? tweakId}{' '}
                   <span
                     className={
@@ -172,7 +172,7 @@ function SessionCard({
                         ? 'text-status-good'
                         : outcome === 'revert-failed'
                           ? 'text-status-critical'
-                          : 'text-white/40'
+                          : 'text-ft-white/40'
                     }
                   >
                     ({outcome})
@@ -183,7 +183,7 @@ function SessionCard({
                     type="button"
                     onClick={() => onRevertTweak(tweakId)}
                     disabled={reverting}
-                    className="text-white/40 underline hover:text-white/70 disabled:opacity-40"
+                    className="text-ft-white/40 underline hover:text-ft-white/70 disabled:opacity-40"
                   >
                     {reverting ? 'Reverting…' : 'Revert'}
                   </button>

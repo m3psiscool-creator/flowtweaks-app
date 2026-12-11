@@ -13,8 +13,8 @@ function Step({ n, title, children }: StepProps): React.JSX.Element {
         {n}
       </div>
       <div>
-        <h3 className="font-semibold text-white">{title}</h3>
-        <p className="mt-1 text-sm text-white/60">{children}</p>
+        <h3 className="font-semibold text-ft-white">{title}</h3>
+        <p className="mt-1 text-sm text-ft-white/60">{children}</p>
       </div>
     </div>
   )
@@ -26,7 +26,7 @@ export default function About(): React.JSX.Element {
       <h1 className="flex items-center gap-3 text-4xl text-ft-orange">
         <IconSparkle className="h-8 w-8" /> About Flow Tweaks
       </h1>
-      <p className="mt-3 text-white/60">
+      <p className="mt-3 text-ft-white/60">
         Flow Tweaks applies the same PC optimizations we&apos;d normally apply by hand over a
         remote session — registry changes, debloating, power settings, and network tuning — but it
         runs locally on your own machine. Nothing is ever remotely accessed; the app does the work
@@ -34,7 +34,7 @@ export default function About(): React.JSX.Element {
       </p>
 
       <section className="ft-glass mt-8 p-5">
-        <h2 className="ft-heading text-xl text-white/80">How it works</h2>
+        <h2 className="ft-heading text-xl text-ft-white/80">How it works</h2>
         <div className="mt-4 flex flex-col gap-5">
           <Step n={1} title="Scan">
             Optimizations reads your PC&apos;s current settings first. Nothing is changed by
@@ -58,10 +58,10 @@ export default function About(): React.JSX.Element {
       </section>
 
       <section className="ft-glass mt-6 p-5">
-        <h2 className="ft-heading flex items-center gap-2 text-xl text-white/80">
+        <h2 className="ft-heading flex items-center gap-2 text-xl text-ft-white/80">
           <IconClock className="h-5 w-5" /> Diagnostics &amp; support
         </h2>
-        <p className="mt-2 text-sm text-white/60">
+        <p className="mt-2 text-sm text-ft-white/60">
           If something needs a second pair of eyes, Diagnostics can generate a support code from
           your real change history — send it to us on Discord and we can see exactly what was
           applied, skipped, or failed without any guesswork.
@@ -69,11 +69,11 @@ export default function About(): React.JSX.Element {
       </section>
 
       <section className="ft-glass mt-6 p-5">
-        <h2 className="ft-heading flex items-center gap-2 text-xl text-white/80">
+        <h2 className="ft-heading flex items-center gap-2 text-xl text-ft-white/80">
           <IconShield className="h-5 w-5" /> One honest note
         </h2>
-        <p className="mt-2 flex items-start gap-2 text-sm text-white/60">
-          <IconInfo className="mt-0.5 h-4 w-4 shrink-0 text-white/30" />
+        <p className="mt-2 flex items-start gap-2 text-sm text-ft-white/60">
+          <IconInfo className="mt-0.5 h-4 w-4 shrink-0 text-ft-white/30" />
           Flow Tweaks won&apos;t promise a specific FPS number — results depend on your exact
           hardware and existing setup. It automates the majority of what we&apos;d do by hand,
           safely. Unusual problems — driver issues, BIOS settings, overheating, corrupted Windows

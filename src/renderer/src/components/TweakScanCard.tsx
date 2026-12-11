@@ -88,14 +88,14 @@ export default function TweakScanCard({
       onClick={handleCardClick}
       onKeyDown={handleCardKeyDown}
       aria-pressed={clickable ? !!selected : undefined}
-      style={{ borderLeft: `3px solid ${alreadyEnabled ? '#0ca30c' : categoryColor}` }}
+      style={{ borderLeft: `3px solid ${alreadyEnabled ? '#0a7d0a' : categoryColor}` }}
       className={`ft-glass ft-hoverable-subtle p-4 transition-colors ${compatible ? '' : 'opacity-50'} ${
         clickable ? 'cursor-pointer' : ''
       } ${selected ? 'ring-2 ring-ft-orange bg-ft-orange/5' : ''}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-2">
-          <h3 className="font-semibold text-white">{tweak.name}</h3>
+          <h3 className="font-semibold text-ft-white">{tweak.name}</h3>
         </div>
         {clickable ? (
           <span
@@ -103,7 +103,7 @@ export default function TweakScanCard({
             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors ${
               selected
                 ? 'border-ft-orange bg-ft-orange text-ft-black'
-                : 'border-white/25 bg-transparent text-transparent'
+                : 'border-ft-white/25 bg-transparent text-transparent'
             }`}
           >
             ✓
@@ -116,7 +116,7 @@ export default function TweakScanCard({
               disableAction.onDisable()
             }}
             disabled={disableAction.disabled}
-            className="text-xs text-white/40 underline hover:text-white/70 disabled:cursor-not-allowed disabled:opacity-40"
+            className="text-xs text-ft-white/40 underline hover:text-ft-white/70 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {disableAction.busy ? 'Turning off…' : 'Turn off'}
           </button>
@@ -133,13 +133,13 @@ export default function TweakScanCard({
           <Pill label="Incompatible" className="bg-status-critical/15 text-status-critical" />
         )}
         {override?.confirmed && <Pill label="Override confirmed" className="bg-status-warning/15 text-status-warning" />}
-        {locked && <Pill label="Locked" className="bg-white/10 text-white/50" />}
+        {locked && <Pill label="Locked" className="bg-ft-white/10 text-ft-white/50" />}
         {!tweak.reversible && (
           <Pill label={IRREVERSIBLE_LABEL} className={IRREVERSIBLE_CLASSES} />
         )}
         {freeUnlock && <Pill label="Free Unlock" className="bg-ft-orange/15 text-ft-orange" />}
         {alreadyEnabled && !disableAction && (
-          <Pill label="Can't disable yet" className="bg-white/10 text-white/40" />
+          <Pill label="Can't disable yet" className="bg-ft-white/10 text-ft-white/40" />
         )}
         {recommendation && (
           <Pill
@@ -153,9 +153,9 @@ export default function TweakScanCard({
         )}
       </div>
 
-      <p className="mt-2 text-sm text-white/60">{tweak.whatItChanges}</p>
-      <p className="mt-1 text-sm text-white/40">{tweak.whyItMayHelp}</p>
-      {recommendation && <p className="mt-1 text-sm text-white/40">{recommendation.reason}</p>}
+      <p className="mt-2 text-sm text-ft-white/60">{tweak.whatItChanges}</p>
+      <p className="mt-1 text-sm text-ft-white/40">{tweak.whyItMayHelp}</p>
+      {recommendation && <p className="mt-1 text-sm text-ft-white/40">{recommendation.reason}</p>}
 
       {!compatible && result?.incompatibilityReason && !override?.confirmed && (
         <p className="mt-2 text-sm text-status-critical">{result.incompatibilityReason}</p>
@@ -175,14 +175,14 @@ export default function TweakScanCard({
       )}
       {override?.confirmed && (
         <div className="mt-2 flex items-center gap-2 text-sm">
-          <span className="text-white/60">This run will replace your custom DNS servers.</span>
+          <span className="text-ft-white/60">This run will replace your custom DNS servers.</span>
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation()
               override.onCancel()
             }}
-            className="text-white/40 underline hover:text-white/70"
+            className="text-ft-white/40 underline hover:text-ft-white/70"
           >
             Cancel
           </button>
@@ -202,7 +202,7 @@ export default function TweakScanCard({
         </button>
       )}
 
-      <div className="mt-3 flex gap-4 text-xs text-white/30">
+      <div className="mt-3 flex gap-4 text-xs text-ft-white/30">
         {tweak.requiresRestart && <span>Requires restart</span>}
         {!tweak.reversible && <span className="text-status-warning/80">{IRREVERSIBLE_NOTE}</span>}
       </div>

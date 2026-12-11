@@ -47,20 +47,20 @@ function ProfileCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <IconGamepad className="h-5 w-5 text-ft-orange" />
-          <h3 className="ft-heading text-xl text-white">{profile.name}</h3>
+          <h3 className="ft-heading text-xl text-ft-white">{profile.name}</h3>
         </div>
         {gameSettings && (
-          <span className="flex items-center gap-1 text-xs text-white/30">
+          <span className="flex items-center gap-1 text-xs text-ft-white/30">
             <IconInfo className="h-3.5 w-3.5" />
             {expanded ? 'Hide' : 'Details'}
           </span>
         )}
       </div>
-      <p className="mt-1 text-sm text-white/50">{profile.description}</p>
+      <p className="mt-1 text-sm text-ft-white/50">{profile.description}</p>
 
       <div className="mt-4 flex flex-col gap-1.5">
         {bundleTweaks.map((tweak) => (
-          <div key={tweak.id} className="flex items-center gap-2 text-xs text-white/70">
+          <div key={tweak.id} className="flex items-center gap-2 text-xs text-ft-white/70">
             <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[tweak.category] }} />
             {tweak.name}
           </div>
@@ -68,22 +68,22 @@ function ProfileCard({
       </div>
 
       {expanded && gameSettings && (
-        <div className="mt-4 border-t border-white/10 pt-4" onClick={(e) => e.stopPropagation()}>
-          <p className="flex items-start gap-2 text-xs text-white/50">
-            <IconInfo className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/30" />
+        <div className="mt-4 border-t border-ft-white/10 pt-4" onClick={(e) => e.stopPropagation()}>
+          <p className="flex items-start gap-2 text-xs text-ft-white/50">
+            <IconInfo className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ft-white/30" />
             {gameSettings.engineNote}
           </p>
-          <p className="mt-3 text-[10px] uppercase tracking-wide text-white/30">
+          <p className="mt-3 text-[10px] uppercase tracking-wide text-ft-white/30">
             In-game settings — informational only, not applied by Flow Tweaks
           </p>
           <div className="mt-2 flex flex-col gap-2">
             {gameSettings.settings.map((s) => (
               <div key={s.setting} className="ft-glass-solid p-2.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <span className="text-xs font-semibold text-white">{s.setting}</span>
+                  <span className="text-xs font-semibold text-ft-white">{s.setting}</span>
                   <span className="ft-heading text-xs tracking-wide text-ft-orange">{s.value}</span>
                 </div>
-                <p className="mt-0.5 text-[11px] text-white/45">{s.why}</p>
+                <p className="mt-0.5 text-[11px] text-ft-white/45">{s.why}</p>
               </div>
             ))}
           </div>
@@ -127,13 +127,13 @@ export default function GameProfiles(): React.JSX.Element {
   return (
     <div>
       <h1 className="text-4xl text-ft-orange">Game Profiles</h1>
-      <p className="mt-2 text-white/60">
+      <p className="mt-2 text-ft-white/60">
         Apply a bundle of compatible tweaks tuned for what you&apos;re playing, in one click.
         Click a card for its game-specific breakdown.
       </p>
 
       {!accountLoading && !canApply && (
-        <p className="ft-glass mt-4 border-ft-orange/30 p-3 text-sm text-white/70">
+        <p className="ft-glass mt-4 border-ft-orange/30 p-3 text-sm text-ft-white/70">
           <span className="text-ft-orange font-semibold">Locked.</span>{' '}
           {session
             ? "This account doesn't have an unlock yet — buy a plan or redeem an access code from the Account tab."
@@ -150,7 +150,7 @@ export default function GameProfiles(): React.JSX.Element {
               Nothing was applied — couldn&apos;t create a restore point first. {result.restorePointError}
             </p>
           )}
-          <button type="button" onClick={reset} className="mt-2 text-xs text-white/40 underline">
+          <button type="button" onClick={reset} className="mt-2 text-xs text-ft-white/40 underline">
             Dismiss
           </button>
         </div>

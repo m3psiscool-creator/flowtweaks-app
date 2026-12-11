@@ -197,7 +197,7 @@ export default function Optimizations(): React.JSX.Element {
               type="button"
               onClick={runScan}
               disabled={scanning || anyBusy}
-              className="text-sm text-white/40 underline hover:text-white/70 disabled:opacity-40"
+              className="text-sm text-ft-white/40 underline hover:text-ft-white/70 disabled:opacity-40"
             >
               Rescan
             </button>
@@ -225,14 +225,14 @@ export default function Optimizations(): React.JSX.Element {
         </div>
       </div>
 
-      <p className="mt-2 text-sm text-white/40">
+      <p className="mt-2 text-sm text-ft-white/40">
         Click a card to select it, pick as many as you want, then Apply Selected — or Apply All to
         run everything available at once. Already-enabled tweaks show a Turn off link instead.
       </p>
 
       {report && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-wide text-white/40">Risk:</span>
+          <span className="text-xs uppercase tracking-wide text-ft-white/40">Risk:</span>
           {RISK_FILTERS.map((r) => (
             <button
               key={r}
@@ -241,7 +241,7 @@ export default function Optimizations(): React.JSX.Element {
               className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                 riskFilter === r
                   ? 'bg-ft-orange text-ft-black'
-                  : 'bg-white/5 text-white/50 hover:bg-white/10 hover:text-white/80'
+                  : 'bg-ft-white/5 text-ft-white/50 hover:bg-ft-white/10 hover:text-ft-white/80'
               }`}
             >
               {r === 'all' ? 'All' : RISK_LABELS[r]}
@@ -265,7 +265,7 @@ export default function Optimizations(): React.JSX.Element {
             <IconShield className="h-6 w-6 shrink-0 text-ft-orange" />
             <div>
               <p className="ft-heading text-base text-ft-orange">This account is locked</p>
-              <p className="text-sm text-white/60">
+              <p className="text-sm text-ft-white/60">
                 {session
                   ? "You're signed in, but this account hasn't unlocked a plan yet — start a free 3-day trial or buy one."
                   : 'Sign in from the Account tab, then start a free 3-day trial or unlock a plan.'}
@@ -311,7 +311,7 @@ export default function Optimizations(): React.JSX.Element {
               resetApply()
               resetDisable()
             }}
-            className="mt-2 text-xs text-white/40 underline"
+            className="mt-2 text-xs text-ft-white/40 underline"
           >
             Dismiss
           </button>
@@ -320,7 +320,7 @@ export default function Optimizations(): React.JSX.Element {
 
       {!report && !scanning && (
         <div className="mt-16 flex flex-col items-center gap-4 text-center">
-          <p className="max-w-md text-sm text-white/50">
+          <p className="max-w-md text-sm text-ft-white/50">
             Flow Tweaks reads your PC&apos;s current settings first — nothing is changed until you
             choose to apply something.
           </p>
@@ -334,7 +334,7 @@ export default function Optimizations(): React.JSX.Element {
         </div>
       )}
 
-      {scanning && !report && <p className="mt-16 text-center text-sm text-white/40">Scanning this PC…</p>}
+      {scanning && !report && <p className="mt-16 text-center text-sm text-ft-white/40">Scanning this PC…</p>}
 
       <div
         className={`mt-6 flex flex-col gap-8 transition-[filter] duration-200 ${
@@ -345,7 +345,7 @@ export default function Optimizations(): React.JSX.Element {
         {report &&
           categories.map(({ category, tweaks }) => (
             <section key={category}>
-              <h2 className="ft-heading mb-3 flex items-center gap-2 text-xl text-white/80">
+              <h2 className="ft-heading mb-3 flex items-center gap-2 text-xl text-ft-white/80">
                 <span
                   className="h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: CATEGORY_COLORS[category] }}

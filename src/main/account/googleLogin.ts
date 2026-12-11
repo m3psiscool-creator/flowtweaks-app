@@ -11,7 +11,7 @@ const TIMEOUT_MS = 3 * 60 * 1000
 
 const DONE_PAGE = `<!doctype html><meta charset="utf-8"><title>Flow Tweaks</title>
 <body style="background:#0f0d0c;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding-top:20vh">
-<h2 style="color:#FF5500">Signed in</h2><p>You can close this tab and return to Flow Tweaks.</p>
+<h2 style="color:#1a3bc4">Signed in</h2><p>You can close this tab and return to Flow Tweaks.</p>
 <script>history.replaceState(null,'','/done')</script></body>`
 
 let active: Server | null = null

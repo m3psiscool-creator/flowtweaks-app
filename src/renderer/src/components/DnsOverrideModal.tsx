@@ -30,14 +30,14 @@ export default function DnsOverrideModal({ tweakId, onConfirm, onCancel }: DnsOv
   }, [tweakId])
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-      <div className="w-full max-w-md rounded-lg border border-white/10 bg-ft-black p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ft-white/70 p-4">
+      <div className="w-full max-w-md rounded-lg border border-ft-white/10 bg-ft-black p-6">
         <h2 className="ft-heading text-xl text-ft-orange">Override Custom DNS?</h2>
 
-        {loading && <p className="mt-4 text-sm text-white/40">Reading current DNS configuration…</p>}
+        {loading && <p className="mt-4 text-sm text-ft-white/40">Reading current DNS configuration…</p>}
 
         {!loading && notApplicable && (
-          <p className="mt-4 text-sm text-white/60">
+          <p className="mt-4 text-sm text-ft-white/60">
             Current network state no longer has a custom DNS configuration to override — nothing to
             confirm.
           </p>
@@ -45,19 +45,19 @@ export default function DnsOverrideModal({ tweakId, onConfirm, onCancel }: DnsOv
 
         {!loading && info && (
           <>
-            <div className="mt-4 rounded border border-white/10 bg-white/5 p-3 text-sm">
-              <p className="text-white/40">Current servers on &quot;{info.interfaceAlias}&quot;</p>
-              <p className="mt-1 text-white">IPv4: {info.ipv4Servers?.join(', ') ?? 'automatic'}</p>
-              <p className="text-white">IPv6: {info.ipv6Servers?.join(', ') ?? 'automatic / not applicable'}</p>
+            <div className="mt-4 rounded border border-ft-white/10 bg-ft-white/5 p-3 text-sm">
+              <p className="text-ft-white/40">Current servers on &quot;{info.interfaceAlias}&quot;</p>
+              <p className="mt-1 text-ft-white">IPv4: {info.ipv4Servers?.join(', ') ?? 'automatic'}</p>
+              <p className="text-ft-white">IPv6: {info.ipv6Servers?.join(', ') ?? 'automatic / not applicable'}</p>
             </div>
 
-            <p className="mt-4 text-sm text-white/70">
+            <p className="mt-4 text-sm text-ft-white/70">
               These look like custom DNS servers you (or something on this network) set deliberately
               — this could be ad blocking (Pi-hole, AdGuard), a privacy resolver (NextDNS), or a
               corporate/school resolver. Replacing them with Cloudflare&apos;s servers may break
               whatever that custom DNS was doing, and Flow Tweaks has no way to know what that is.
             </p>
-            <p className="mt-2 text-sm text-white/40">
+            <p className="mt-2 text-sm text-ft-white/40">
               This only changes DNS lookup times (game server browsers, matchmaking, downloads) — it
               does not affect in-game ping.
             </p>
@@ -65,7 +65,7 @@ export default function DnsOverrideModal({ tweakId, onConfirm, onCancel }: DnsOv
         )}
 
         <div className="mt-6 flex justify-end gap-3">
-          <button type="button" onClick={onCancel} className="rounded px-4 py-2 text-sm text-white/60 hover:text-white">
+          <button type="button" onClick={onCancel} className="rounded px-4 py-2 text-sm text-ft-white/60 hover:text-ft-white">
             Cancel
           </button>
           {info && (

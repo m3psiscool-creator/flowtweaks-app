@@ -3,18 +3,18 @@
 @theme {
   /* "Orange Refresh" palette: the brand orange on a warm near-black base, with teal as a second
      color for live status. See docs/design-language.md. */
-  --color-ft-black: #0f0d0c;
-  --color-ft-orange: #ff5500;
-  --color-ft-white: #f7f3ef;
-  --color-ft-accent: #2dd4bf;
+  --color-ft-black: #f0e7d8;
+  --color-ft-orange: #1a3bc4;
+  --color-ft-white: #0f1b5c;
+  --color-ft-accent: #0e8f7e;
 
   /* Status palette — validated (dataviz skill, CVD + contrast) against this app's real #0d0d0d
      surface. Carries meaning (risk level, applied/failed/etc.) everywhere in the app instead of
      everything defaulting to orange or white. Always paired with a text label, never color alone. */
-  --color-status-good: #0ca30c;
-  --color-status-warning: #fab219;
-  --color-status-serious: #ec835a;
-  --color-status-critical: #d03b3b;
+  --color-status-good: #0a7d0a;
+  --color-status-warning: #a86b00;
+  --color-status-serious: #c4501f;
+  --color-status-critical: #b52a2a;
 
   /* Categorical palette — validated 8-hue set, fixed order, used for per-category identity
      (section headers, category tags). Brand orange is deliberately excluded from this set — see
@@ -30,13 +30,13 @@
 
   /* Surfaces and text, see docs/design-language.md. Panels are flat: a barely-lighter fill and a
      1px border instead of blur and glow. */
-  --color-ft-sidebar: #0b0908;
-  --color-ft-surface: #181513;
-  --color-ft-raised: #201c19;
-  --color-ft-line: #2c2622;
+  --color-ft-sidebar: #e6dcc8;
+  --color-ft-surface: #f6ecd8;
+  --color-ft-raised: #fbf6ea;
+  --color-ft-line: rgba(15, 27, 92, 0.18);
   /* Brand orange is #ff5500. This lighter step is for orange TEXT on dark surfaces, where it
      reads better than the fill color does. */
-  --color-ft-orange-text: #ff7a33;
+  --color-ft-orange-text: #1a3bc4;
 
   --font-display: 'Orbitron', sans-serif;
   --font-heading: 'Bebas Neue', sans-serif;
@@ -50,7 +50,7 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   /* One quiet orange wash at the top-left. The old three-color blobs only existed to give the
      frosted-glass panels something to blur; the panels are flat now, so they are gone. */
-  background-image: radial-gradient(ellipse 800px 500px at 15% -10%, rgba(255, 85, 0, 0.1), transparent 60%);
+  background-image: radial-gradient(ellipse 800px 500px at 15% -10%, rgba(26, 59, 196, 0.1), transparent 60%);
   background-attachment: fixed;
 }
 
@@ -102,8 +102,8 @@ h3,
     background-color 150ms ease;
 }
 .ft-hoverable:hover {
-  border-color: rgba(255, 85, 0, 0.5);
-  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(26, 59, 196, 0.5);
+  background-color: rgba(26, 59, 196, 0.06);
 }
 
 /* Every tweak card gets this, even ones that can't currently be selected (already enabled, needs
@@ -116,8 +116,8 @@ h3,
     background-color 150ms ease;
 }
 .ft-hoverable-subtle:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(15, 27, 92, 0.32);
+  background-color: rgba(26, 59, 196, 0.07);
 }
 
 /* Primary buttons brighten on hover instead of glowing. */
@@ -138,20 +138,20 @@ h3,
    selected-state orange tint on a tweak card). A translucent layer lets those tints show. */
 .ft-glass {
   position: relative;
-  background-image: linear-gradient(rgba(255, 240, 228, 0.04), rgba(255, 240, 228, 0.04));
+  background-image: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55));
   border-width: 1px;
   border-style: solid;
-  border-color: rgba(255, 238, 225, 0.09);
+  border-color: rgba(15, 27, 92, 0.16);
   border-radius: 16px;
 }
 
 /* A stronger backing for panels with dense body text. */
 .ft-glass-solid {
   position: relative;
-  background-image: linear-gradient(rgba(255, 240, 228, 0.055), rgba(255, 240, 228, 0.055));
+  background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7));
   border-width: 1px;
   border-style: solid;
-  border-color: rgba(255, 238, 225, 0.11);
+  border-color: rgba(15, 27, 92, 0.2);
   border-radius: 16px;
 }
 
@@ -161,7 +161,7 @@ h3,
     background-color 150ms ease;
 }
 .ft-glass-hover:hover {
-  border-color: rgba(255, 85, 0, 0.45);
+  border-color: rgba(26, 59, 196, 0.45);
 }
 
 /* Tweak cards specifically: dozens of these render at once on Optimizations, and every one
@@ -174,5 +174,5 @@ h3,
     background-color 150ms ease;
 }
 .ft-glass-hover-neutral:hover {
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(15, 27, 92, 0.32);
 }

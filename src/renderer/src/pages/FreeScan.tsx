@@ -46,7 +46,7 @@ function renderHeadline(projection: FreeScanProjection): React.JSX.Element {
 
   if (!projection.matchedTier || !projection.estimatedFpsRange) {
     return (
-      <p className="mt-3 text-lg text-white/70">
+      <p className="mt-3 text-lg text-ft-white/70">
         We don&apos;t have enough data on your exact hardware to project a range yet. Across all
         optimized systems we typically see{' '}
         <span className="font-mono text-ft-orange">{formatFpsPct(projection.overall.avgFpsPctRange)}</span> average
@@ -57,15 +57,15 @@ function renderHeadline(projection: FreeScanProjection): React.JSX.Element {
 
   return (
     <>
-      <p className="mt-2 text-sm uppercase tracking-[0.2em] text-white/40">Estimated Fortnite FPS (Performance Mode) for your hardware</p>
-      <p className="ft-heading mt-1 font-mono text-5xl text-white sm:text-6xl">
+      <p className="mt-2 text-sm uppercase tracking-[0.2em] text-ft-white/40">Estimated Fortnite FPS (Performance Mode) for your hardware</p>
+      <p className="ft-heading mt-1 font-mono text-5xl text-ft-white sm:text-6xl">
         {projection.estimatedFpsRange[0]}
-        <span className="text-white/40">–</span>
+        <span className="text-ft-white/40">–</span>
         {projection.estimatedFpsRange[1]}
-        <span className="ml-2 text-2xl text-white/40">fps</span>
+        <span className="ml-2 text-2xl text-ft-white/40">fps</span>
       </p>
       {projection.projectedAvgFpsRange && (
-        <p className="mt-4 text-lg text-white/70">
+        <p className="mt-4 text-lg text-ft-white/70">
           Systems with similar specs typically reach{' '}
           <span className="font-mono text-ft-orange">
             {projection.projectedAvgFpsRange[0]}–{projection.projectedAvgFpsRange[1]} FPS
@@ -103,15 +103,15 @@ function CategorySection({
   return (
     <div className="ft-glass p-4">
       <button type="button" onClick={onToggle} className="flex w-full items-center justify-between gap-3 text-left">
-        <span className="ft-heading flex items-center gap-2 text-xl text-white/80">
+        <span className="ft-heading flex items-center gap-2 text-xl text-ft-white/80">
           <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: CATEGORY_COLORS[category] }} />
           {CATEGORY_LABELS[category]}
         </span>
-        <span className="shrink-0 text-base text-white/50">{count} available</span>
+        <span className="shrink-0 text-base text-ft-white/50">{count} available</span>
       </button>
 
       {rangeProjection && (
-        <p className="mt-1.5 text-sm text-white/40">
+        <p className="mt-1.5 text-sm text-ft-white/40">
           {rangeProjection.kind === 'fps'
             ? `Typical gain on systems like yours: ${formatFpsPct(rangeProjection.avgFpsPctRange)} avg FPS`
             : `Typical improvement: ${rangeProjection.latencyMsRange[0]}–${rangeProjection.latencyMsRange[1]}ms lower latency`}
@@ -119,15 +119,15 @@ function CategorySection({
       )}
 
       {expanded && (
-        <ul className="mt-3 flex flex-col gap-2.5 border-t border-white/10 pt-3">
+        <ul className="mt-3 flex flex-col gap-2.5 border-t border-ft-white/10 pt-3">
           {tweaks.map((tweak) => (
             <li key={tweak.id} className="flex items-start justify-between gap-3">
               <div>
-                <p className="flex items-center gap-1.5 text-sm text-white/80">
+                <p className="flex items-center gap-1.5 text-sm text-ft-white/80">
                   {!canApply && <IconShield className="h-3.5 w-3.5 shrink-0 text-ft-orange" />}
                   {tweak.name}
                 </p>
-                <p className="mt-0.5 text-xs text-white/40">{tweak.whyItMayHelp}</p>
+                <p className="mt-0.5 text-xs text-ft-white/40">{tweak.whyItMayHelp}</p>
               </div>
               {!canApply && (
                 <button
@@ -271,7 +271,7 @@ export default function FreeScan(): React.JSX.Element {
       <div className="flex min-h-[70vh] max-w-3xl flex-col items-center justify-center text-center">
         <IconSparkle className="h-14 w-14 text-ft-orange" />
         <h1 className="ft-heading mt-4 text-6xl text-ft-orange sm:text-7xl">FREE SCAN</h1>
-        <p className="mt-4 max-w-xl text-xl text-white/60">
+        <p className="mt-4 max-w-xl text-xl text-ft-white/60">
           A full, in-depth diagnostic of this PC — your estimated FPS, what&apos;s available to fix,
           and what&apos;s already optimal. Nothing is changed. Free for everyone.
         </p>
@@ -292,8 +292,8 @@ export default function FreeScan(): React.JSX.Element {
     return (
       <div className="flex min-h-[70vh] max-w-xl flex-col items-center justify-center text-center">
         <IconSparkle className="h-10 w-10 text-ft-orange" />
-        <p className="ft-heading mt-4 text-3xl text-white">Scanning this PC…</p>
-        <div className="mt-6 h-3 w-full overflow-hidden rounded-full bg-white/10">
+        <p className="ft-heading mt-4 text-3xl text-ft-white">Scanning this PC…</p>
+        <div className="mt-6 h-3 w-full overflow-hidden rounded-full bg-ft-white/10">
           <div
             className="h-full rounded-full bg-ft-orange transition-[width] duration-150"
             style={{ width: `${progressPct}%` }}
@@ -309,11 +309,11 @@ export default function FreeScan(): React.JSX.Element {
         <h1 className="flex items-center gap-3 text-5xl text-ft-orange">
           <IconSparkle className="h-9 w-9" /> Free Scan
         </h1>
-        <button type="button" onClick={runFreeScan} className="text-sm text-white/40 underline hover:text-white/70">
+        <button type="button" onClick={runFreeScan} className="text-sm text-ft-white/40 underline hover:text-ft-white/70">
           Rescan
         </button>
       </div>
-      <p className="mt-2 text-lg text-white/60">
+      <p className="mt-2 text-lg text-ft-white/60">
         A full, read-only diagnostic of this PC — nothing is changed. See exactly what&apos;s
         available, how much it typically helps on hardware like yours, and what&apos;s already
         optimal.
@@ -324,14 +324,14 @@ export default function FreeScan(): React.JSX.Element {
           {/* Headline */}
           <div className="ft-glass mt-6 border-ft-orange/30 p-6">
             {renderHeadline(projection)}
-            <p className="mt-4 text-xs text-white/40">
+            <p className="mt-4 text-xs text-ft-white/40">
               Based on {projection.overall.sampleSize} comparable system
               {projection.overall.sampleSize === 1 ? '' : 's'} · your results may vary
             </p>
-            <p className="mt-3 border-t border-white/10 pt-3 text-xs text-white/30">{PROJECTION_DISCLAIMER}</p>
+            <p className="mt-3 border-t border-ft-white/10 pt-3 text-xs text-ft-white/30">{PROJECTION_DISCLAIMER}</p>
           </div>
 
-          <p className="ft-heading mt-5 text-2xl text-white">{totalAvailable} optimizations available</p>
+          <p className="ft-heading mt-5 text-2xl text-ft-white">{totalAvailable} optimizations available</p>
 
           {/* Categories */}
           <div className="mt-4 flex flex-col gap-3">
@@ -367,20 +367,20 @@ export default function FreeScan(): React.JSX.Element {
           {/* Already optimal / needs review */}
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <div className="ft-glass flex-1 p-4">
-              <p className="ft-heading flex items-center gap-2 text-white/80">
+              <p className="ft-heading flex items-center gap-2 text-ft-white/80">
                 <IconCheckCircle className="h-5 w-5 text-status-good" /> Already Optimal
               </p>
-              <p className="mt-1 text-sm text-white/50">
+              <p className="mt-1 text-sm text-ft-white/50">
                 {alreadyOptimalCount} check{alreadyOptimalCount === 1 ? '' : 's'} passed — already
                 configured correctly.
               </p>
             </div>
             {needsReviewCount > 0 && (
               <div className="ft-glass flex-1 p-4">
-                <p className="ft-heading flex items-center gap-2 text-white/80">
+                <p className="ft-heading flex items-center gap-2 text-ft-white/80">
                   <IconAlertTriangle className="h-5 w-5 text-status-warning" /> Needs Manual Review
                 </p>
-                <p className="mt-1 text-sm text-white/50">
+                <p className="mt-1 text-sm text-ft-white/50">
                   {needsReviewCount} unusual setting{needsReviewCount === 1 ? '' : 's'} we can&apos;t
                   safely automate.
                 </p>
@@ -392,7 +392,7 @@ export default function FreeScan(): React.JSX.Element {
           {!stillCheckingAccount && !canApply && (
             <div className="ft-glass mt-6 border-ft-orange/40 bg-ft-orange/[0.06] p-5">
               <p className="ft-heading text-xl text-ft-orange">Unlock every tweak on this PC</p>
-              <p className="mt-2 text-sm text-white/60">
+              <p className="mt-2 text-sm text-ft-white/60">
                 Try every PC tweak free for 3 days, or buy the PC package — $15, one-time, no subscription. {session ? '' : 'Sign in from the Account tab to start.'}
               </p>
               <button
@@ -403,7 +403,7 @@ export default function FreeScan(): React.JSX.Element {
               >
                 Free 3-day trial / Unlock
               </button>
-              <p className="mt-2 text-xs text-white/40">
+              <p className="mt-2 text-xs text-ft-white/40">
                 Console tweaks ($5) are handled through{' '}
                 <a href={WEBSITE_URL} target="_blank" rel="noopener noreferrer" className="text-ft-orange underline">
                   flowtweaks.com
@@ -417,7 +417,7 @@ export default function FreeScan(): React.JSX.Element {
               <p className="ft-heading flex items-center gap-2 text-xl text-status-good">
                 <IconShield className="h-5 w-5" /> You already own this
               </p>
-              <p className="mt-2 text-sm text-white/60">
+              <p className="mt-2 text-sm text-ft-white/60">
                 Head to Optimizations to apply everything found above.
               </p>
               <button
@@ -432,8 +432,8 @@ export default function FreeScan(): React.JSX.Element {
 
           {/* Email capture — optional, skippable, never gates anything above */}
           <div className="ft-glass mt-6 p-5">
-            <p className="ft-heading text-lg text-white">Email me my results</p>
-            <p className="mt-1 text-sm text-white/50">
+            <p className="ft-heading text-lg text-ft-white">Email me my results</p>
+            <p className="mt-1 text-sm text-ft-white/50">
               Optional — get a copy of what was found, plus anything new we add for your specific
               hardware later. Never spam.
             </p>
@@ -446,7 +446,7 @@ export default function FreeScan(): React.JSX.Element {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="min-w-0 flex-1 rounded border border-white/15 bg-black/40 px-3 py-2 text-sm text-white"
+                  className="min-w-0 flex-1 rounded border border-ft-white/15 bg-ft-white/40 px-3 py-2 text-sm text-ft-white"
                 />
                 <button
                   type="button"

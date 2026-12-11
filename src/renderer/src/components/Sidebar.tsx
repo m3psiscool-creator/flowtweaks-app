@@ -90,7 +90,7 @@ function NavButton({
 }): React.JSX.Element {
   const stateClass = isActive
     ? 'bg-ft-orange/15 font-semibold text-ft-orange-text'
-    : 'text-white/70 hover:bg-white/5 hover:text-white'
+    : 'text-ft-white/70 hover:bg-ft-white/5 hover:text-ft-white'
   return (
     <button
       type="button"
@@ -112,18 +112,18 @@ function TrialMeter({ onSelect }: { onSelect: (key: string) => void }): React.JS
     <button
       type="button"
       onClick={() => onSelect('billing')}
-      className="mt-auto flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-left transition-colors hover:border-ft-accent/50"
+      className="mt-auto flex flex-col gap-2 rounded-xl border border-ft-white/10 bg-ft-white/[0.03] p-3 text-left transition-colors hover:border-ft-accent/50"
     >
       <span className="flex items-baseline justify-between text-xs">
-        <span className="text-white/60">Free trial</span>
+        <span className="text-ft-white/60">Free trial</span>
         <strong className="ft-num text-xs text-ft-accent">
           <TrialClock remainingMs={trial.remainingMs} />
         </strong>
       </span>
-      <span className="h-1 overflow-hidden rounded-full bg-white/10">
+      <span className="h-1 overflow-hidden rounded-full bg-ft-white/10">
         <span className="block h-full rounded-full bg-ft-accent" style={{ width: `${used * 100}%` }} />
       </span>
-      <span className="text-[11px] leading-snug text-white/55">
+      <span className="text-[11px] leading-snug text-ft-white/55">
         Tweaks revert when it ends. Tap to keep them.
       </span>
     </button>
@@ -137,7 +137,7 @@ export default function Sidebar({ active, onSelect, restricted }: SidebarProps):
   })).filter((group) => group.items.length > 0)
 
   return (
-    <nav aria-label="Main" className="flex w-[232px] shrink-0 flex-col border-r border-white/10 bg-ft-sidebar px-3.5 py-5">
+    <nav aria-label="Main" className="flex w-[232px] shrink-0 flex-col border-r border-ft-white/10 bg-ft-sidebar px-3.5 py-5">
       <div className="ft-heading px-2.5 pb-4 text-[26px] leading-none text-ft-white">
         FLOW <span className="text-ft-orange">TWEAKS</span>
       </div>
@@ -148,7 +148,7 @@ export default function Sidebar({ active, onSelect, restricted }: SidebarProps):
       )}
       {groups.map((group) => (
         <div key={group.title ?? 'top'} className="flex flex-col gap-0.5">
-          {group.title && <div className="ft-num px-2.5 pb-1.5 pt-5 text-[10px] tracking-[0.16em] text-white/50 uppercase">{group.title}</div>}
+          {group.title && <div className="ft-num px-2.5 pb-1.5 pt-5 text-[10px] tracking-[0.16em] text-ft-white/50 uppercase">{group.title}</div>}
           {group.items.map((item) => (
             <NavButton key={item.key} item={item} isActive={active === item.key} onSelect={onSelect} />
           ))}

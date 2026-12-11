@@ -13,7 +13,7 @@ const SEGMENTS = [
   { id: 'scheduling-registry-tweaks', label: 'CPU Scheduling' }
 ]
 const SEGMENT_DEG = 360 / SEGMENTS.length
-const SEGMENT_COLORS = ['#FF5500', '#1a1a1a', '#FF5500', '#1a1a1a', '#FF5500', '#1a1a1a']
+const SEGMENT_COLORS = ['#1a3bc4', '#0f1b5c', '#1a3bc4', '#0f1b5c', '#1a3bc4', '#0f1b5c']
 
 interface WheelSpinModalProps {
   onClose: () => void
@@ -48,10 +48,10 @@ export default function WheelSpinModal({ onClose, onWon, onSpin }: WheelSpinModa
   ).join(', ')})`
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="w-full max-w-md rounded-lg border border-white/10 bg-ft-black p-6 text-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ft-white/80 p-4">
+      <div className="w-full max-w-md rounded-lg border border-ft-white/10 bg-ft-black p-6 text-center">
         <h2 className="ft-heading text-2xl text-ft-orange">Spin For A Free Tweak</h2>
-        <p className="mt-2 text-sm text-white/60">
+        <p className="mt-2 text-sm text-ft-white/60">
           One free spin, on the house — unlock one optimization at no cost, no account required.
         </p>
 
@@ -63,11 +63,11 @@ export default function WheelSpinModal({ onClose, onWon, onSpin }: WheelSpinModa
               height: 0,
               borderLeft: '10px solid transparent',
               borderRight: '10px solid transparent',
-              borderTop: '18px solid #FF5500'
+              borderTop: '18px solid #1a3bc4'
             }}
           />
           <div
-            className="h-64 w-64 rounded-full border-4 border-white/20"
+            className="h-64 w-64 rounded-full border-4 border-ft-white/20"
             style={{
               background: gradient,
               transform: `rotate(${rotation}deg)`,
@@ -86,7 +86,7 @@ export default function WheelSpinModal({ onClose, onWon, onSpin }: WheelSpinModa
               return (
                 <div
                   key={seg.id}
-                  className="absolute w-20 -translate-x-1/2 -translate-y-1/2 text-center text-[10px] font-semibold text-white"
+                  className="absolute w-20 -translate-x-1/2 -translate-y-1/2 text-center text-[10px] font-semibold text-ft-white"
                   style={{ left: `calc(50% + ${x}px)`, top: `calc(50% + ${y}px)` }}
                 >
                   {seg.label}
@@ -100,7 +100,7 @@ export default function WheelSpinModal({ onClose, onWon, onSpin }: WheelSpinModa
         {phase === 'done' && wonLabel && (
           <div className="mt-6 rounded border border-ft-orange/30 bg-ft-orange/10 p-3">
             <p className="ft-heading text-lg text-ft-orange">You won: {wonLabel}!</p>
-            <p className="mt-1 text-xs text-white/50">
+            <p className="mt-1 text-xs text-ft-white/50">
               Unlocked for free — apply it any time from Optimizations.
             </p>
           </div>
@@ -120,7 +120,7 @@ export default function WheelSpinModal({ onClose, onWon, onSpin }: WheelSpinModa
           <button
             type="button"
             onClick={onClose}
-            className="rounded px-4 py-2 text-sm text-white/60 hover:text-white"
+            className="rounded px-4 py-2 text-sm text-ft-white/60 hover:text-ft-white"
           >
             {phase === 'done' ? 'Close' : 'Cancel'}
           </button>

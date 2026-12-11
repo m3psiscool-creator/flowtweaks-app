@@ -36,12 +36,12 @@ export default function GlassSelect({ value, onChange, options }: GlassSelectPro
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex min-w-[200px] items-center justify-between gap-3 rounded-lg border border-white/15 bg-black/40 px-3 py-1.5 text-sm text-white transition-colors hover:border-ft-orange/40"
+        className="flex min-w-[200px] items-center justify-between gap-3 rounded-lg border border-ft-white/15 bg-ft-white/40 px-3 py-1.5 text-sm text-ft-white transition-colors hover:border-ft-orange/40"
       >
         {current?.label ?? 'Select…'}
         <svg
           viewBox="0 0 24 24"
-          className={`h-3.5 w-3.5 shrink-0 text-white/50 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`h-3.5 w-3.5 shrink-0 text-ft-white/50 transition-transform ${open ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           strokeWidth={2}
@@ -63,7 +63,7 @@ export default function GlassSelect({ value, onChange, options }: GlassSelectPro
                 setOpen(false)
               }}
               className={`block w-full rounded-md px-3 py-2 text-left text-sm transition-colors ${
-                opt.value === value ? 'bg-ft-orange/15 text-ft-orange' : 'text-white/80 hover:bg-white/10'
+                opt.value === value ? 'bg-ft-orange/15 text-ft-orange' : 'text-ft-white/80 hover:bg-ft-white/10'
               }`}
             >
               {opt.label}

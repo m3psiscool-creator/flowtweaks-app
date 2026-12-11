@@ -27,12 +27,12 @@ function SpecRow({
   value: string
 }): React.JSX.Element {
   return (
-    <div className="flex items-center justify-between border-b border-white/5 py-2.5 text-sm last:border-0">
-      <span className="flex items-center gap-2 text-white/50">
+    <div className="flex items-center justify-between border-b border-ft-white/5 py-2.5 text-sm last:border-0">
+      <span className="flex items-center gap-2 text-ft-white/50">
         <span className="text-ft-orange/70">{icon}</span>
         {label}
       </span>
-      <span className="text-right text-white">{value}</span>
+      <span className="text-right text-ft-white">{value}</span>
     </div>
   )
 }
@@ -102,7 +102,7 @@ function StartTweaksCard(): React.JSX.Element {
   return (
     <section className="ft-glass mt-6 flex flex-col items-center gap-4 border-ft-orange/50 bg-ft-orange/[0.06] p-8 text-center">
       {onTrial && trial && (
-        <p className="text-sm text-white/70">
+        <p className="text-sm text-ft-white/70">
           Free trial ends in{' '}
           <strong className="text-ft-orange">
             <TrialClock remainingMs={trial.remainingMs} />
@@ -117,7 +117,7 @@ function StartTweaksCard(): React.JSX.Element {
       >
         {busy ? 'Working…' : label}
       </button>
-      {hint && <p className="max-w-md text-sm text-white/60">{hint}</p>}
+      {hint && <p className="max-w-md text-sm text-ft-white/60">{hint}</p>}
       {error && <p className="text-sm text-status-critical">{error}</p>}
     </section>
   )
@@ -147,7 +147,7 @@ export default function Home(): React.JSX.Element {
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section className="ft-glass p-5 lg:col-span-2">
-          <h2 className="ft-heading flex items-center gap-2 text-xl text-white/80">
+          <h2 className="ft-heading flex items-center gap-2 text-xl text-ft-white/80">
             <IconComputer className="h-5 w-5" /> This PC
           </h2>
           {specs ? (
@@ -176,12 +176,12 @@ export default function Home(): React.JSX.Element {
               ))}
             </div>
           ) : (
-            !error && <p className="mt-3 text-sm text-white/40">Reading system specs…</p>
+            !error && <p className="mt-3 text-sm text-ft-white/40">Reading system specs…</p>
           )}
         </section>
 
         <section className="ft-glass p-5">
-          <h2 className="ft-heading text-xl text-white/80">Live Usage</h2>
+          <h2 className="ft-heading text-xl text-ft-white/80">Live Usage</h2>
           {usage ? (
             <div className="mt-4 flex flex-col items-center gap-6">
               <Gauge label="CPU" value={usage.cpuLoadPercent} />
@@ -192,24 +192,24 @@ export default function Home(): React.JSX.Element {
               />
             </div>
           ) : (
-            <p className="mt-3 text-sm text-white/40">Reading live usage…</p>
+            <p className="mt-3 text-sm text-ft-white/40">Reading live usage…</p>
           )}
         </section>
 
         <section className="ft-glass p-5 lg:col-span-3">
-          <h2 className="ft-heading flex items-center gap-2 text-xl text-white/80">
+          <h2 className="ft-heading flex items-center gap-2 text-xl text-ft-white/80">
             <IconClock className="h-5 w-5" /> Optimization Status
           </h2>
           {sessions === null ? (
-            <p className="mt-3 text-sm text-white/40">Loading…</p>
+            <p className="mt-3 text-sm text-ft-white/40">Loading…</p>
           ) : sessions.length === 0 ? (
-            <p className="mt-3 text-sm text-white/40">
+            <p className="mt-3 text-sm text-ft-white/40">
               Nothing applied yet. Head to Optimizations to scan this PC and apply your first tweak.
             </p>
           ) : (
             <div className="mt-3 flex items-center gap-3 text-sm">
               <IconCheckCircle className="h-5 w-5 shrink-0 text-status-good" />
-              <p className="text-white/70">
+              <p className="text-ft-white/70">
                 <span className="text-status-good">{totalApplied}</span> tweak{totalApplied === 1 ? '' : 's'}{' '}
                 applied across {sessions.length} session{sessions.length === 1 ? '' : 's'} — last run{' '}
                 {lastRun ? new Date(lastRun).toLocaleString() : '—'}.

@@ -27,7 +27,7 @@ const OUTCOME_CLASSES: Record<AnyOutcome, string> = {
   'already-enabled': 'text-status-good',
   disabled: 'text-status-good',
   'already-disabled': 'text-status-good',
-  'skipped-incompatible': 'text-white/40',
+  'skipped-incompatible': 'text-ft-white/40',
   'needs-manual-review': 'text-status-warning',
   failed: 'text-status-critical'
 }
@@ -48,12 +48,12 @@ export default function ResultsReport({ results }: ResultsReportProps): React.JS
         ))}
       </ul>
 
-      <div className="mt-3 flex flex-col gap-1 border-t border-white/10 pt-3">
+      <div className="mt-3 flex flex-col gap-1 border-t border-ft-white/10 pt-3">
         {results.map((r) => (
           <div key={r.tweakId} className="text-xs">
-            <span className="text-white/60">{getTweakById(r.tweakId)?.name ?? r.tweakId}:</span>{' '}
+            <span className="text-ft-white/60">{getTweakById(r.tweakId)?.name ?? r.tweakId}:</span>{' '}
             <span className={OUTCOME_CLASSES[r.outcome]}>{OUTCOME_LABELS[r.outcome]}</span>
-            {r.detail ? <span className="text-white/30"> — {r.detail}</span> : null}
+            {r.detail ? <span className="text-ft-white/30"> — {r.detail}</span> : null}
           </div>
         ))}
       </div>

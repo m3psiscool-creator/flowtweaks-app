@@ -16,9 +16,9 @@ export const STATE_LABELS: Record<TweakCurrentState, string> = {
 // purpose — they aren't a good or bad outcome, just "nothing to report."
 export const STATE_CLASSES: Record<TweakCurrentState, string> = {
   'already-enabled': 'bg-status-good/15 text-status-good',
-  'not-enabled': 'bg-white/10 text-white/60',
+  'not-enabled': 'bg-ft-white/10 text-ft-white/60',
   partial: 'bg-status-warning/15 text-status-warning',
-  unknown: 'bg-white/5 text-white/40'
+  unknown: 'bg-ft-white/5 text-ft-white/40'
 }
 
 // A tweak that can't be undone one-by-one (file cleanups, external tools) says so plainly. The

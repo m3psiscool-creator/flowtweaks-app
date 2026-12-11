@@ -73,7 +73,7 @@ export default function App(): React.JSX.Element {
         <main className="flex-1 overflow-y-auto p-8">
           {trial?.state === 'active' && !trial.hasPaid && (
             <div className="mb-6 flex items-center justify-between gap-3 rounded border border-ft-orange/40 bg-ft-orange/10 px-4 py-2.5 text-sm">
-              <span className="text-white/80">
+              <span className="text-ft-white/80">
                 Free trial ends in{' '}
                 <strong className="text-ft-orange">
                   <TrialClock remainingMs={trial.remainingMs} />

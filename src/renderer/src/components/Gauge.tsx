@@ -57,12 +57,12 @@ export default function Gauge({ label, value, detail, size = 168 }: GaugeProps):
             y1={t.y1}
             x2={t.x2}
             y2={t.y2}
-            stroke="rgba(255,255,255,0.25)"
+            stroke="rgba(15,27,92,0.25)"
             strokeWidth={2}
             strokeLinecap="round"
           />
         ))}
-        <path d={arcPath} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth={12} strokeLinecap="round" />
+        <path d={arcPath} fill="none" stroke="rgba(15,27,92,0.08)" strokeWidth={12} strokeLinecap="round" />
         <path
           d={arcPath}
           fill="none"
@@ -76,12 +76,12 @@ export default function Gauge({ label, value, detail, size = 168 }: GaugeProps):
         <text x={cx} y={cy - 2} textAnchor="middle" fontFamily="Bebas Neue, sans-serif" fontSize={size * 0.24} fill="white">
           {Math.round(clamped)}
         </text>
-        <text x={cx} y={cy + size * 0.13} textAnchor="middle" fontSize={size * 0.08} fill="rgba(255,255,255,0.4)">
+        <text x={cx} y={cy + size * 0.13} textAnchor="middle" fontSize={size * 0.08} fill="rgba(15,27,92,0.4)">
           %
         </text>
       </svg>
-      <p className="ft-heading -mt-2 text-sm text-white/70">{label}</p>
-      {detail && <p className="text-xs text-white/40">{detail}</p>}
+      <p className="ft-heading -mt-2 text-sm text-ft-white/70">{label}</p>
+      {detail && <p className="text-xs text-ft-white/40">{detail}</p>}
     </div>
   )
 }

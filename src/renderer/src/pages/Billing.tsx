@@ -28,13 +28,13 @@ const STATUS_CLASSES: Record<AccountTicket['status'], string> = {
 
 function TicketRow({ ticket }: { ticket: AccountTicket }): React.JSX.Element {
   return (
-    <div className="flex items-center justify-between border-b border-white/5 py-2.5 text-sm last:border-0">
+    <div className="flex items-center justify-between border-b border-ft-white/5 py-2.5 text-sm last:border-0">
       <div>
-        <span className="text-white/80">{ticket.planLabel}</span>{' '}
-        <span className="text-white/40">(${ticket.price.toFixed(2)})</span>
+        <span className="text-ft-white/80">{ticket.planLabel}</span>{' '}
+        <span className="text-ft-white/40">(${ticket.price.toFixed(2)})</span>
       </div>
       <div className="flex items-center gap-3">
-        <span className="text-white/40">{new Date(ticket.createdAt).toLocaleDateString()}</span>
+        <span className="text-ft-white/40">{new Date(ticket.createdAt).toLocaleDateString()}</span>
         <span className={`rounded-full px-2.5 py-0.5 text-xs ${STATUS_CLASSES[ticket.status]}`}>
           {STATUS_LABELS[ticket.status]}
         </span>
@@ -70,7 +70,7 @@ export default function Billing(): React.JSX.Element {
         <h1 className="flex items-center gap-3 text-4xl text-ft-orange">
           <IconCreditCard className="h-8 w-8" /> Billing
         </h1>
-        <p className="mt-4 text-sm text-white/40">Loading…</p>
+        <p className="mt-4 text-sm text-ft-white/40">Loading…</p>
       </div>
     )
   }
@@ -81,7 +81,7 @@ export default function Billing(): React.JSX.Element {
         <h1 className="flex items-center gap-3 text-4xl text-ft-orange">
           <IconCreditCard className="h-8 w-8" /> Billing
         </h1>
-        <p className="mt-4 text-white/60">
+        <p className="mt-4 text-ft-white/60">
           Sign in from the Account tab to buy a plan, redeem a code, or see your payment history.
         </p>
       </div>
@@ -100,7 +100,7 @@ export default function Billing(): React.JSX.Element {
       </h1>
 
       {isStaff && (
-        <p className="mt-4 text-sm text-white/50">
+        <p className="mt-4 text-sm text-ft-white/50">
           Staff accounts don&apos;t buy plans — manage customer tickets from the Account tab.
         </p>
       )}
@@ -115,8 +115,8 @@ export default function Billing(): React.JSX.Element {
           <div className="flex items-center gap-3">
             <IconSparkle className="h-6 w-6 shrink-0 text-ft-orange" />
             <div>
-              <p className="ft-heading text-base text-white">Join the referral program</p>
-              <p className="text-sm text-white/50">
+              <p className="ft-heading text-base text-ft-white">Join the referral program</p>
+              <p className="text-sm text-ft-white/50">
                 Share your code — earn free tweaks for every friend who buys.
               </p>
             </div>
@@ -127,17 +127,17 @@ export default function Billing(): React.JSX.Element {
 
       {!isStaff && loadingTickets && (
         <section className="ft-glass mt-6 p-5">
-          <p className="text-sm text-white/50">Checking your account…</p>
+          <p className="text-sm text-ft-white/50">Checking your account…</p>
         </section>
       )}
 
       {!isStaff && !loadingTickets && ticketsError && !hasLicense && (
         <section className="ft-glass mt-6 border-status-warning/30 p-5">
-          <p className="text-sm text-white/60">
+          <p className="text-sm text-ft-white/60">
             Couldn&apos;t reach the server to check your account — this can happen right after the
             backend wakes up from being idle. This doesn&apos;t mean you&apos;re unlicensed.
           </p>
-          <p className="mt-2 text-xs text-white/30">Details: {ticketsError}</p>
+          <p className="mt-2 text-xs text-ft-white/30">Details: {ticketsError}</p>
           <button
             type="button"
             onClick={refreshTickets}
@@ -151,7 +151,7 @@ export default function Billing(): React.JSX.Element {
       {!isStaff && !loadingTickets && !ticketsError && canStartTrial && (
         <section className="ft-glass mt-6 border-ft-orange/30 p-5">
           <h2 className="ft-heading text-xl text-ft-orange">Try it free for 3 days</h2>
-          <p className="mt-2 text-sm text-white/60">
+          <p className="mt-2 text-sm text-ft-white/60">
             Get every PC tweak, no payment needed. When the 3 days are up, Flow Tweaks puts your PC
             back to how it was — unless you buy to keep them. Uninstalling the app during the trial
             does the same. One trial per PC.
@@ -171,7 +171,7 @@ export default function Billing(): React.JSX.Element {
       {!isStaff && !loadingTickets && trialEnded && (
         <section className="ft-glass mt-6 border-status-warning/30 p-5">
           <h2 className="ft-heading text-xl text-status-warning">Your free trial has ended</h2>
-          <p className="mt-2 text-sm text-white/60">
+          <p className="mt-2 text-sm text-ft-white/60">
             Your PC has been put back to how it was before the trial. Buy below to unlock the tweaks
             again.
           </p>
@@ -183,7 +183,7 @@ export default function Billing(): React.JSX.Element {
           <h2 className="ft-heading flex items-center gap-2 text-xl text-ft-orange">
             <IconClock className="h-5 w-5" /> Free trial — <TrialClock remainingMs={trial.remainingMs} /> left
           </h2>
-          <p className="mt-2 text-sm text-white/60">
+          <p className="mt-2 text-sm text-ft-white/60">
             All PC tweaks are unlocked. When the trial ends your tweaks are removed automatically —
             buy below to keep them.
           </p>
@@ -195,13 +195,13 @@ export default function Billing(): React.JSX.Element {
           <h2 className="ft-heading text-xl text-ft-orange">
             {onTrial ? 'Keep your tweaks' : 'Unlock Flow Tweaks'}
           </h2>
-          <p className="mt-2 text-sm text-white/60">
+          <p className="mt-2 text-sm text-ft-white/60">
             Buy a plan to unlock every tweak on this PC, or redeem an access code if you have one.
           </p>
 
           <div className="mt-4 flex flex-col gap-1.5">
-            <label className="text-xs uppercase tracking-wide text-white/40">
-              Referral code <span className="normal-case text-white/25">(optional)</span>
+            <label className="text-xs uppercase tracking-wide text-ft-white/40">
+              Referral code <span className="normal-case text-ft-white/25">(optional)</span>
             </label>
             <input
               type="text"
@@ -209,16 +209,16 @@ export default function Billing(): React.JSX.Element {
               value={referralCode}
               onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
               maxLength={8}
-              className="w-full max-w-xs rounded border border-white/15 bg-black/40 px-3 py-2 text-sm uppercase tracking-widest text-white"
+              className="w-full max-w-xs rounded border border-ft-white/15 bg-ft-white/40 px-3 py-2 text-sm uppercase tracking-widest text-ft-white"
             />
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {PLANS.map((plan) => (
               <div key={plan.id} className="ft-glass-solid flex flex-col p-4">
-                <span className="ft-heading text-lg text-white">{plan.label}</span>
+                <span className="ft-heading text-lg text-ft-white">{plan.label}</span>
                 <span className="text-2xl font-bold text-ft-orange">{plan.price}</span>
-                <span className="mt-1 text-xs text-white/50">{plan.blurb}</span>
+                <span className="mt-1 text-xs text-ft-white/50">{plan.blurb}</span>
                 <button
                   type="button"
                   onClick={() => buyPlan(plan.id, referralCode)}
@@ -230,19 +230,19 @@ export default function Billing(): React.JSX.Element {
               </div>
             ))}
           </div>
-          <p className="mt-2 text-xs text-white/30">
+          <p className="mt-2 text-xs text-ft-white/30">
             Opens Stripe checkout in your browser. Once paid, come back here and hit Refresh below.
           </p>
 
-          <div className="mt-5 flex flex-col gap-2 border-t border-white/10 pt-4">
-            <label className="text-xs uppercase tracking-wide text-white/40">Have an access code?</label>
+          <div className="mt-5 flex flex-col gap-2 border-t border-ft-white/10 pt-4">
+            <label className="text-xs uppercase tracking-wide text-ft-white/40">Have an access code?</label>
             <div className="flex gap-2">
               <input
                 type="text"
                 placeholder="XXXX-XXXX-XXXX"
                 value={accessCode}
                 onChange={(e) => setAccessCode(e.target.value)}
-                className="flex-1 rounded border border-white/15 bg-black/40 px-3 py-2 text-sm text-white"
+                className="flex-1 rounded border border-ft-white/15 bg-ft-white/40 px-3 py-2 text-sm text-ft-white"
               />
               <button
                 type="button"
@@ -275,7 +275,7 @@ export default function Billing(): React.JSX.Element {
             type="button"
             onClick={refreshTickets}
             disabled={loadingTickets}
-            className="mt-4 text-xs text-white/40 underline hover:text-white/70 disabled:opacity-40"
+            className="mt-4 text-xs text-ft-white/40 underline hover:text-ft-white/70 disabled:opacity-40"
           >
             {loadingTickets ? 'Checking…' : 'Refresh — I already paid'}
           </button>
@@ -287,7 +287,7 @@ export default function Billing(): React.JSX.Element {
           <h2 className="ft-heading flex items-center gap-2 text-xl text-status-good">
             <IconShield className="h-5 w-5" /> Unlocked
           </h2>
-          <p className="mt-2 text-sm text-white/60">
+          <p className="mt-2 text-sm text-ft-white/60">
             Your tweaks are unlocked on this account — head to Optimizations to get started.
           </p>
         </section>
@@ -295,13 +295,13 @@ export default function Billing(): React.JSX.Element {
 
       {!isStaff && (
         <section className="ft-glass mt-6 p-5">
-          <h2 className="ft-heading flex items-center gap-2 text-xl text-white/80">
+          <h2 className="ft-heading flex items-center gap-2 text-xl text-ft-white/80">
             <IconClock className="h-5 w-5" /> Plan & Payment History
           </h2>
           {loadingTickets ? (
-            <p className="mt-3 text-sm text-white/40">Loading…</p>
+            <p className="mt-3 text-sm text-ft-white/40">Loading…</p>
           ) : tickets.length === 0 ? (
-            <p className="mt-3 text-sm text-white/40">No orders found on this account yet.</p>
+            <p className="mt-3 text-sm text-ft-white/40">No orders found on this account yet.</p>
           ) : (
             <div className="mt-3 flex flex-col">
               {tickets.map((t) => (

@@ -25,14 +25,14 @@ function StartupItemRow({
     <div className="ft-glass ft-hoverable-subtle flex items-center justify-between gap-4 p-4">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="truncate font-semibold text-white">{item.name}</h3>
+          <h3 className="truncate font-semibold text-ft-white">{item.name}</h3>
           <Pill
             label={item.source === 'registry' ? 'Registry' : 'Startup Folder'}
-            className="bg-white/10 text-white/50"
+            className="bg-ft-white/10 text-ft-white/50"
           />
           {item.needsElevation && <Pill label="Needs Admin" className="bg-status-warning/15 text-status-warning" />}
         </div>
-        <p className="mt-1 truncate font-mono text-xs text-white/40" title={item.command}>
+        <p className="mt-1 truncate font-mono text-xs text-ft-white/40" title={item.command}>
           {item.command || '(no command path found)'}
         </p>
       </div>
@@ -76,14 +76,14 @@ export default function StartupPrograms(): React.JSX.Element {
             type="button"
             onClick={refresh}
             disabled={loading || anyBusy}
-            className="text-sm text-white/40 underline hover:text-white/70 disabled:opacity-40"
+            className="text-sm text-ft-white/40 underline hover:text-ft-white/70 disabled:opacity-40"
           >
             Rescan
           </button>
         )}
       </div>
 
-      <p className="mt-2 text-sm text-white/40">
+      <p className="mt-2 text-sm text-ft-white/40">
         Everything Windows launches automatically when you sign in. Turning one off here uses the
         same mechanism Task Manager&apos;s own Startup tab does — reversible, nothing is deleted.
       </p>
@@ -99,16 +99,16 @@ export default function StartupPrograms(): React.JSX.Element {
       {error && <p className="mt-4 text-sm text-status-critical">{error}</p>}
       {toggleError && <p className="mt-4 text-sm text-status-critical">{toggleError}</p>}
 
-      {!report && loading && <p className="mt-16 text-center text-sm text-white/40">Reading startup programs…</p>}
+      {!report && loading && <p className="mt-16 text-center text-sm text-ft-white/40">Reading startup programs…</p>}
 
       {report && report.items.length === 0 && !loading && (
-        <p className="mt-16 text-center text-sm text-white/40">No startup programs found on this PC.</p>
+        <p className="mt-16 text-center text-sm text-ft-white/40">No startup programs found on this PC.</p>
       )}
 
       <div className="mt-6 flex flex-col gap-8">
         {groups.map(({ scope, items }) => (
           <section key={scope}>
-            <h2 className="ft-heading mb-3 text-xl text-white/80">{SCOPE_LABELS[scope]}</h2>
+            <h2 className="ft-heading mb-3 text-xl text-ft-white/80">{SCOPE_LABELS[scope]}</h2>
             <div className="flex flex-col gap-3">
               {items.map((item) => (
                 <StartupItemRow
